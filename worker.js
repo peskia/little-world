@@ -127,7 +127,8 @@ export default {
       }
       return json({ error: "Not found" }, origin, 404);
     } catch (error) {
-      return json({ error: "Rowan's brain had a little hiccup. Check the Worker AI and MEMORY bindings." }, origin, 500);
+      console.error("Rowan Worker error:", error);
+      return json({ error: "Rowan's brain had a little hiccup.", detail: String(error?.message || error) }, origin, 500);
     }
   },
   async scheduled(controller, env, ctx) {
